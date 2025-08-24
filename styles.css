@@ -1,0 +1,217 @@
+/*  estilos para el layout con CSS grid */
+html, body {
+  height: 100%;             /* Que ocupen toda la pantalla */
+  margin: 0;                /* Quitar espacios por defecto */
+  display: flex;
+  flex-direction: column;   /* Poner header, main, footer en columna */
+}
+
+body{
+    
+     background-image: url(/IMG/Miau.jpg);
+     background-size: cover;
+     background-repeat: no-repeat;
+     background-position: center center;
+     background-attachment: fixed;
+     margin: 0;
+     padding: 0;
+     height: 100vh;
+}
+
+main {
+  flex: 1;                  /* El main se expande y empuja el footer abajo */
+  padding-bottom: 300px;     /* EXTRA: espacio de seguridad antes del footer */
+}
+
+.grid-conteiner{
+    display: grid;
+    grid-template-areas: 
+     "header header header" 
+     "sidebar main main"  
+     "footer footer footer";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 100px auto 100px;
+    gap: 50px;
+    padding: 50px;
+    
+}
+
+.header{
+     grid-area: header;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     text-align: center;
+     color: rgb(241, 110, 176);
+     text-shadow:
+    -1px -1px 0 rgb(3, 0, 0),
+     1px -1px 0 rgb(2, 0, 0),
+    -1px  1px 0 rgb(12, 1, 1),
+     1px  1px 0 rgb(7, 0, 0);
+}
+
+.header-top {
+    font-size: 25px;
+    display: flex;
+    align-items: center;  /* centra verticalmente logo y texto */
+    gap: 20px;            /* espacio entre logo y título */
+    margin: 0;
+}
+
+.logo {
+   height: 100px;   /* ajusta el tamaño del logo */
+   width: auto;
+}
+
+.nav-list{
+     font-size: 20px;
+     display: flex;
+     gap: 120px;
+     list-style: none;
+     padding: 0;
+     margin-top: 10px;
+}
+
+.nav-list li a{
+     text-decoration:none;
+     color: rgb(1, 0, 10);
+     text-shadow:
+    -1px -1px 0 white,
+     1px -1px 0 white,
+    -1px  1px 0 white,
+     1px  1px 0 white;
+}
+
+.sidebar{
+     font-size: 20px;
+     grid-area: sidebar;
+     
+     text-shadow:
+    -1px -1px 0 white,
+     1px -1px 0 white,
+    -1px  1px 0 white,
+     1px  1px 0 white;
+     display: flex;
+     flex-direction: column;
+     justify-content: left;
+     align-items: left;
+     text-align: left;
+     
+}
+
+.main-content{
+     grid-area: main;
+     color: azure;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     text-align: center;
+}
+
+.conteiner-items{
+    display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 40px;
+     padding: 40px;
+}
+
+.item{
+     border-radius: 10px;
+}
+
+.item img{
+    border-radius: 10px 10px 0 0;
+    transition: all .5s;
+}
+
+.item:hover{
+     box-shadow: 0 10px 20px rgba(0,0,0,0.40);
+}
+
+.info_product{
+     padding: 15px 30px;
+     text-shadow:
+     -1px -1px 0 rgb(0, 0, 0),
+     1px -1px 0 rgb(0, 0, 0),
+     -1px  1px 0 rgb(3, 3, 3),
+     1px  1px 0 rgb(8, 8, 8);
+}
+
+.item:hover img{
+    transform: scale(1.2);
+}
+
+
+.footer{
+     grid-area: footer;
+     color: azure;
+     text-shadow:
+    -1px -1px 0 rgb(0, 0, 0),
+     1px -1px 0 rgb(0, 0, 0),
+    -1px  1px 0 rgb(3, 3, 3),
+     1px  1px 0 rgb(8, 8, 8);
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     text-align: center;
+     gap: 20px;
+     padding: 20px ;
+}
+
+.nav-Abajo{
+     font-size: 20px;
+     display: flex;
+     gap: 100px;
+     list-style: none;
+     padding: 0;
+     margin-top: 10px;
+     text-decoration: rgb(218, 208, 212);
+     color: rgb(191, 188, 224);
+}
+
+.nav-Abajo li a{
+     text-decoration: rgb(253, 183, 212);
+     color: rgb(150, 143, 216);
+}
+
+.gota1 {
+    width: 120px;
+    height: 120px;
+    background: #f7f9fa;
+    border-radius: 50% 60% 60% 0; /* punta izquierda, cuerpo redondeado */
+    margin: 100px auto;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+       /* Posición inicial (ajustable) */
+    position: absolute; /* importante para moverla */
+    top: 200px;          /* distancia desde la parte superior */
+    left: 500px;         /* distancia desde la izquierda */
+}
+
+.gota2 {
+    width: 120px;
+    height: 120px;
+    background: #d60505;
+    border-radius: 50% 60% 60% 0; /* punta izquierda, cuerpo redondeado */
+    margin: 100px auto;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+       /* Posición inicial (ajustable) */
+    position: absolute; /* importante para moverla */
+    top: 150px;          /* distancia desde la parte superior */
+    left: 555px;         /* distancia desde la izquierda */
+}
+
+.gota3 {
+    width: 120px;
+    height: 120px;
+    background: #f9fcf8;
+    border-radius: 50% 60% 60% 0; /* punta izquierda, cuerpo redondeado */
+    margin: 100px auto;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+       /* Posición inicial (ajustable) */
+    position: absolute; /* importante para moverla */
+    top: 100px;          /* distancia desde la parte superior */
+    left: 605px;         /* distancia desde la izquierda */
+}
